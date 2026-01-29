@@ -24,7 +24,7 @@ export function CartSheet() {
   const cartTotal = getCartTotal()
 
   const handleOrder = () => {
-    const phoneNumber = "15551234567" // Placeholder phone number
+    const phoneNumber = "4446930456" // Placeholder phone number
     const intro = {
       en: 'Hello Mesa Mundial, I would like to place the following order:',
       es: 'Hola Mesa Mundial, me gustaría hacer el siguiente pedido:',
