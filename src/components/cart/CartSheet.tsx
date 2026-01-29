@@ -18,20 +18,34 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function CartSheet() {
-  const { cart, language, currency, formatCurrency, getCartTotal, updateCartQuantity, removeFromCart, clearCart } = useAppContext()
+  const { cart, language, currency, formatCurrency, getCartTotal, updateCartQuantity, removeFromCart } = useAppContext()
 
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0)
   const cartTotal = getCartTotal()
 
   const handleOrder = () => {
     const phoneNumber = "15551234567" // Placeholder phone number
-    const intro = language === 'en'
-      ? `Hello Mesa Mundial, I would like to place the following order:`
-      : `Hola Mesa Mundial, me gustaría hacer el siguiente pedido:`
+    const intro = {
+      en: 'Hello Mesa Mundial, I would like to place the following order:',
+      es: 'Hola Mesa Mundial, me gustaría hacer el siguiente pedido:',
+      pt: 'Olá Mesa Mundial, gostaria de fazer o seguinte pedido:',
+      fr: 'Bonjour Mesa Mundial, je voudrais passer la commande suivante:',
+      zh: '你好 Mesa Mundial，我想下以下订单：',
+      ru: 'Здравствуйте, Mesa Mundial, я хотел бы сделать следующий заказ:',
+      ko: '안녕하세요 Mesa Mundial, 다음 주문을 하고 싶습니다:',
+    }[language]
     
     const orderItems = cart.map(item => `${item.quantity}x ${item.name[language]}`).join("\n")
     
-    const totalText = language === 'en' ? 'Total' : 'Total'
+    const totalText = {
+        en: "Total",
+        es: "Total",
+        pt: "Total",
+        fr: "Total",
+        zh: "总计",
+        ru: "Итого",
+        ko: "합계"
+    }[language]
     const message = `${intro}\n\n${orderItems}\n\n${totalText}: ${formatCurrency(cartTotal, currency)}`
 
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
@@ -52,6 +66,41 @@ export function CartSheet() {
       total: "Total",
       order: "Ordenar por WhatsApp",
       continue: "Seguir Comprando"
+    },
+    pt: {
+      myOrder: "Meu Pedido",
+      empty: "Seu carrinho está vazio.",
+      total: "Total",
+      order: "Pedir no WhatsApp",
+      continue: "Continuar Comprando"
+    },
+    fr: {
+      myOrder: "Ma Commande",
+      empty: "Votre panier est vide.",
+      total: "Total",
+      order: "Commander sur WhatsApp",
+      continue: "Continuer vos achats"
+    },
+    zh: {
+      myOrder: "我的订单",
+      empty: "您的购物车是空的。",
+      total: "总计",
+      order: "在 WhatsApp 上订购",
+      continue: "继续购物"
+    },
+    ru: {
+      myOrder: "Мой заказ",
+      empty: "Ваша корзина пуста.",
+      total: "Итого",
+      order: "Заказать в WhatsApp",
+      continue: "Продолжить покупки"
+    },
+    ko: {
+      myOrder: "내 주문",
+      empty: "장바구니가 비어 있습니다.",
+      total: "합계",
+      order: "WhatsApp으로 주문",
+      continue: "쇼핑 계속하기"
     }
   }
 

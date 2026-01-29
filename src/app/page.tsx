@@ -25,6 +25,31 @@ function RestaurantPage() {
       title: "Nuestro Menú",
       subtitle: "Sabores auténticos, presentación moderna. Un viaje culinario por México.",
       footer: `Mesa Mundial © ${new Date().getFullYear()}`
+    },
+    pt: {
+      title: "Nosso Cardápio",
+      subtitle: "Sabores autênticos, apresentação moderna. Uma jornada culinária pelo México.",
+      footer: `Mesa Mundial © ${new Date().getFullYear()}`
+    },
+    fr: {
+      title: "Notre Menu",
+      subtitle: "Saveurs authentiques, présentation moderne. Un voyage culinaire à travers le Mexique.",
+      footer: `Mesa Mundial © ${new Date().getFullYear()}`
+    },
+    zh: {
+      title: "我们的菜单",
+      subtitle: "正宗风味，现代呈现。一次穿越墨西哥的美食之旅。",
+      footer: `Mesa Mundial © ${new Date().getFullYear()}`
+    },
+    ru: {
+      title: "Наше меню",
+      subtitle: "Аутентичные вкусы, современная подача. Кулинарное путешествие по Мексике.",
+      footer: `Mesa Mundial © ${new Date().getFullYear()}`
+    },
+    ko: {
+      title: "우리의 메뉴",
+      subtitle: "정통의 맛, 현대적인 표현. 멕시코를 통한 요리 여행.",
+      footer: `Mesa Mundial © ${new Date().getFullYear()}`
     }
   }
 

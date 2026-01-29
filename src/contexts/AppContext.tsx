@@ -3,8 +3,8 @@
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { type MenuItem } from '@/lib/menu-data';
 
-export type Language = 'en' | 'es';
-export type Currency = 'MXN' | 'USD' | 'EUR';
+export type Language = 'en' | 'es' | 'pt' | 'fr' | 'zh' | 'ru' | 'ko';
+export type Currency = 'MXN' | 'USD' | 'EUR' | 'BRL' | 'CNY' | 'RUB' | 'KRW';
 
 export interface CartItem extends MenuItem {
   quantity: number;
@@ -28,9 +28,24 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const exchangeRates = {
   MXN: 1,
-  USD: 1 / 20, // 1 USD = 20 MXN
-  EUR: 1 / 22, // 1 EUR = 22 MXN
+  USD: 1 / 18,
+  EUR: 1 / 20,
+  BRL: 1 / 3.5,
+  CNY: 1 / 2.5,
+  RUB: 1 / 0.2,
+  KRW: 1 / 0.013,
 };
+
+const languageLocales: Record<Language, string> = {
+  en: 'en-US',
+  es: 'es-MX',
+  pt: 'pt-BR',
+  zh: 'zh-CN',
+  ru: 'ru-RU',
+  fr: 'fr-FR',
+  ko: 'ko-KR'
+};
+
 
 export const AppContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('es');
@@ -81,7 +96,7 @@ export const AppContextProvider: React.FC<{ children: ReactNode }> = ({ children
     if (!isClient) return '...'; // Return a placeholder during SSR
     
     const convertedAmount = amount * exchangeRates[currency];
-    return new Intl.NumberFormat(language === 'en' ? 'en-US' : 'es-MX', {
+    return new Intl.NumberFormat(languageLocales[language], {
       style: 'currency',
       currency: currency,
     }).format(convertedAmount);

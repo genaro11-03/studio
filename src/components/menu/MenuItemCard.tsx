@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { MenuItem } from "@/lib/menu-data";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppContext, type Language } from "@/contexts/AppContext";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
 import { PlusCircle } from "lucide-react";
@@ -21,12 +21,22 @@ interface MenuItemCardProps {
   item: MenuItem;
 }
 
-const allergenLabels: Record<string, Record<'en' | 'es', string>> = {
-  gluten: { en: "Gluten", es: "Gluten" },
-  dairy: { en: "Dairy", es: "Lácteos" },
-  nuts: { en: "Nuts", es: "Nueces" },
-  shellfish: { en: "Shellfish", es: "Mariscos" },
-  soy: { en: "Soy", es: "Soja" },
+const allergenLabels: Record<string, Record<Language, string>> = {
+  gluten: { en: "Gluten", es: "Gluten", pt: "Glúten", fr: "Gluten", zh: "麸质", ru: "Глютен", ko: "글루텐" },
+  dairy: { en: "Dairy", es: "Lácteos", pt: "Laticínios", fr: "Laitier", zh: "乳制品", ru: "Молочные продукты", ko: "유제품" },
+  nuts: { en: "Nuts", es: "Nueces", pt: "Nozes", fr: "Noix", zh: "坚果", ru: "Орехи", ko: "견과류" },
+  shellfish: { en: "Shellfish", es: "Mariscos", pt: "Marisco", fr: "Fruits de mer", zh: "贝类", ru: "Моллюски", ko: "조개류" },
+  soy: { en: "Soy", es: "Soja", pt: "Soja", fr: "Soja", zh: "大豆", ru: "Соя", ko: "대두" },
+};
+
+const text: Record<Language, { added: string; add: string }> = {
+  en: { added: "Added to order", add: "Add" },
+  es: { added: "Agregado al pedido", add: "Añadir" },
+  pt: { added: "Adicionado ao pedido", add: "Adicionar" },
+  fr: { added: "Ajouté à la commande", add: "Ajouter" },
+  zh: { added: "已添加到订单", add: "添加" },
+  ru: { added: "Добавлено в заказ", add: "Добавить" },
+  ko: { added: "주문에 추가되었습니다", add: "추가" },
 };
 
 export default function MenuItemCard({ item }: MenuItemCardProps) {
@@ -38,7 +48,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
   const handleAddToCart = () => {
     addToCart(item);
     toast({
-      title: language === 'en' ? "Added to order" : "Agregado al pedido",
+      title: text[language].added,
       description: `${item.name[language]}`,
     });
   };
@@ -76,7 +86,7 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
         <p className="text-xl font-bold text-primary">{formatCurrency(item.price, currency)}</p>
         <Button onClick={handleAddToCart} variant="ghost" className="text-primary hover:text-primary hover:bg-primary/10">
           <PlusCircle className="mr-2 h-5 w-5" />
-          {language === 'en' ? 'Add' : 'Añadir'}
+          {text[language].add}
         </Button>
       </CardFooter>
     </Card>

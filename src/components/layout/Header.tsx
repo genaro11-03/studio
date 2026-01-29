@@ -32,6 +32,11 @@ export default function Header() {
             <SelectContent>
               <SelectItem value="en">English</SelectItem>
               <SelectItem value="es">Español</SelectItem>
+              <SelectItem value="pt">Português</SelectItem>
+              <SelectItem value="fr">Français</SelectItem>
+              <SelectItem value="zh">中文</SelectItem>
+              <SelectItem value="ru">Русский</SelectItem>
+              <SelectItem value="ko">한국어</SelectItem>
             </SelectContent>
           </Select>
 
@@ -44,6 +49,10 @@ export default function Header() {
               <SelectItem value="MXN">MXN</SelectItem>
               <SelectItem value="USD">USD</SelectItem>
               <SelectItem value="EUR">EUR</SelectItem>
+              <SelectItem value="BRL">BRL</SelectItem>
+              <SelectItem value="CNY">CNY</SelectItem>
+              <SelectItem value="RUB">RUB</SelectItem>
+              <SelectItem value="KRW">KRW</SelectItem>
             </SelectContent>
           </Select>
         </div>
