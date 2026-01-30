@@ -1,19 +1,16 @@
 "use client";
 
-import Image from "next/image";
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { MenuItem } from "@/lib/menu-data";
 import { useAppContext, type Language } from "@/contexts/AppContext";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
 import { PlusCircle } from "lucide-react";
 
@@ -42,8 +39,6 @@ const text: Record<Language, { added: string; add: string }> = {
 export default function MenuItemCard({ item }: MenuItemCardProps) {
   const { language, currency, formatCurrency, addToCart } = useAppContext();
   const { toast } = useToast();
-  
-  const placeholder = PlaceHolderImages.find(p => p.id === item.image);
 
   const handleAddToCart = () => {
     addToCart(item);
@@ -55,20 +50,6 @@ export default function MenuItemCard({ item }: MenuItemCardProps) {
 
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-primary/50">
-      <CardHeader className="p-0">
-        <div className="aspect-video relative">
-          {placeholder && (
-            <Image
-              src={placeholder.imageUrl}
-              alt={item.name[language]}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              data-ai-hint={placeholder.imageHint}
-            />
-          )}
-        </div>
-      </CardHeader>
       <CardContent className="p-6 flex-grow">
         <CardTitle className="font-headline text-2xl mb-2">{item.name[language]}</CardTitle>
         <CardDescription>{item.description[language]}</CardDescription>

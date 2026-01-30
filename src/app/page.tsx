@@ -17,39 +17,39 @@ function RestaurantPage() {
 
   const pageText = {
     en: {
-      title: "Our Menu",
+      title: "MENU",
       subtitle: "The best Culiacán-style seafood.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     es: {
-      title: "Nuestro Menú",
+      title: "MENÚ",
       subtitle: "Los mejores mariscos estilo Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     pt: {
-      title: "Nosso Cardápio",
+      title: "CARDÁPIO",
       subtitle: "Os melhores frutos do mar ao estilo Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     fr: {
-      title: "Notre Menu",
+      title: "MENU",
       subtitle: "Les meilleurs fruits de mer style Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     zh: {
-      title: "我们的菜单",
+      title: "菜单",
       subtitle: "最棒的库利亚坎风味海鲜。",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     ru: {
-      title: "Наше меню",
+      title: "МЕНЮ",
       subtitle: "Лучшие морепродукты в стиле Кулиакан.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     ko: {
-      title: "우리의 메뉴",
+      title: "메뉴",
       subtitle: "최고의 쿨리아칸 스타일 해산물.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     }
   }
 

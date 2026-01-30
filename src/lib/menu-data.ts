@@ -1,6 +1,6 @@
 export type Allergen = 'gluten' | 'dairy' | 'nuts' | 'shellfish' | 'soy';
 
-export type Category = 'appetizers' | 'main-courses' | 'drinks' | 'desserts';
+export type Category = 'ceviches' | 'aguachiles' | 'cocteles' | 'molcajetes' | 'botana' | 'torres' | 'extras';
 
 export interface MenuItem {
   id: string;
@@ -28,255 +28,262 @@ export interface MenuItem {
   allergens: Allergen[];
 }
 
+const desc = {
+    cevichePescado: {
+      es: 'Fresco pescado marinado en jugo de cítricos.',
+      en: 'Fresh fish marinated in citrus juice.',
+      pt: 'Peixe fresco marinado em suco de cítricos.',
+      fr: 'Poisson frais mariné dans du jus d\'agrumes.',
+      zh: '新鲜的鱼浸泡在柑橘汁中。',
+      ru: 'Свежая рыба, маринованная в цитрусовом соке.',
+      ko: '신선한 생선을 감귤 주스에 절인 것.'
+    },
+    cevicheCamaronCocido: {
+        es: 'Camarones cocidos y marinados.',
+        en: 'Cooked and marinated shrimp.',
+        pt: 'Camarão cozido e marinado.',
+        fr: 'Crevettes cuites et marinées.',
+        zh: '煮熟和腌制的虾。',
+        ru: 'Вареные и маринованные креветки.',
+        ko: '익혀서 절인 새우.'
+    },
+    cevicheCamaronCrudo: {
+        es: 'Camarones crudos frescos en una marinada picante.',
+        en: 'Fresh raw shrimp in a zesty marinade.',
+        pt: 'Camarão cru fresco em uma marinada picante.',
+        fr: 'Crevettes crues fraîches dans une marinade relevée.',
+        zh: '新鲜生虾配以辛辣腌料。',
+        ru: 'Свежие сырые креветки в пикантном маринаде.',
+        ko: '상큼한 마리네이드에 담긴 신선한 생새우.'
+    },
+    cevicheMixto: {
+        es: 'Una mezcla de camarón y pescado.',
+        en: 'A mix of shrimp and fish.',
+        pt: 'Uma mistura de camarão e peixe.',
+        fr: 'Un mélange de crevettes et de poisson.',
+        zh: '虾和鱼的混合物。',
+        ru: 'Смесь креветок и рыбы.',
+        ko: '새우와 생선 믹스.'
+    },
+    cevichePulpo: {
+        es: 'Pulpo tierno en una marinada de cítricos.',
+        en: 'Tender octopus in a citrus marinade.',
+        pt: 'Polvo macio em marinada de citrinos.',
+        fr: 'Poulpe tendre dans une marinade d\'agrumes.',
+        zh: '柑橘腌料中的嫩章鱼。',
+        ru: 'Нежный осьминог в цитрусовом маринаде.',
+        ko: '감귤 마리네이드에 담긴 부드러운 문어.'
+    },
+    cevicheEspecial: {
+        es: 'Pescado, camarón cocido, camarón crudo y pulpo.',
+        en: 'Fish, cooked shrimp, raw shrimp, and octopus.',
+        pt: 'Peixe, camarão cozido, camarão cru e polvo.',
+        fr: 'Poisson, crevettes cuites, crevettes crues et poulpe.',
+        zh: '鱼，熟虾，生虾和章鱼。',
+        ru: 'Рыба, вареные креветки, сырые креветки и осьминог.',
+        ko: '생선, 익힌 새우, 생새우, 문어.'
+    },
+    cevicheMitotero: {
+        es: 'Camarón cocido, crudo, pulpo y callo.',
+        en: 'Cooked shrimp, raw shrimp, octopus, and scallops.',
+        pt: 'Camarão cozido, cru, polvo e vieiras.',
+        fr: 'Crevettes cuites, crues, poulpe et pétoncles.',
+        zh: '熟虾、生虾、章鱼和扇贝。',
+        ru: 'Вареные креветки, сырые креветки, осьминог и гребешки.',
+        ko: '익힌 새우, 생새우, 문어, 가리비.'
+    },
+    cevicheCallo: {
+        es: 'Callo de hacha fresco y delicioso.',
+        en: 'Fresh and delicious scallops.',
+        pt: 'Vieiras frescas e deliciosas.',
+        fr: 'Pétoncles frais et délicieux.',
+        zh: '新鲜美味的扇贝。',
+        ru: 'Свежие и вкусные гребешки.',
+        ko: '신선하고 맛있는 가리비.'
+    },
+    aguachileVerde: {
+        es: 'Camarones en una salsa picante de chile verde y lima.',
+        en: 'Shrimp in a spicy green chili and lime sauce.',
+        pt: 'Camarão em molho picante de pimenta verde e limão.',
+        fr: 'Crevettes dans une sauce épicée au piment vert et au citron vert.',
+        zh: '虾仁配辣青辣椒和青柠酱。',
+        ru: 'Креветки в остром соусе из зеленого чили и лайма.',
+        ko: '매콤한 녹색 칠리와 라임 소스를 곁들인 새우.'
+    },
+    aguachileRojo: {
+        es: 'Camarones en una salsa de chile rojo y lima.',
+        en: 'Shrimp in a red chili and lime sauce.',
+        pt: 'Camarão em molho de pimenta vermelha e limão.',
+        fr: 'Crevettes dans une sauce au piment rouge et au citron vert.',
+        zh: '虾仁配红辣椒和青柠酱。',
+        ru: 'Креветки в соусе из красного чили и лайма.',
+        ko: '붉은 칠리와 라임 소스를 곁들인 새우.'
+    },
+    aguachileNegro: {
+        es: 'Camarones en una salsa oscura y picante a base de chiles y soya.',
+        en: 'Shrimp in a dark, spicy sauce made with chilies and soy.',
+        pt: 'Camarão em um molho escuro e picante feito com pimentas e soja.',
+        fr: 'Crevettes dans une sauce foncée et épicée à base de piments et de soja.',
+        zh: '用辣椒和酱油制成的深色辣酱虾。',
+        ru: 'Креветки в темном, остром соусе из чили и сои.',
+        ko: '고추와 간장으로 만든 어둡고 매콤한 소스를 곁들인 새우.'
+    },
+    aguachileMango: {
+        es: 'Una mezcla tropical de mango dulce y chiles picantes.',
+        en: 'A tropical mix of sweet mango and spicy chilies.',
+        pt: 'Uma mistura tropical de manga doce e pimentas picantes.',
+        fr: 'Un mélange tropical de mangue douce et de piments épicés.',
+        zh: '甜芒果和辣辣椒的热带混合物。',
+        ru: 'Тропическая смесь сладкого манго и острого чили.',
+        ko: '달콤한 망고와 매콤한 칠리의 열대 믹스.'
+    },
+    aguachileChiltepin: {
+        es: 'Con el sabor único y picante del chile chiltepín.',
+        en: 'With the unique and spicy flavor of chiltepin chili.',
+        pt: 'Com o sabor único e picante da pimenta chiltepin.',
+        fr: 'Avec la saveur unique et épicée du piment chiltepin.',
+        zh: '具有奇特辣椒的独特辛辣风味。',
+        ru: 'С уникальным и пряным вкусом чили чильтепин.',
+        ko: '칠테핀 칠리의 독특하고 매콤한 맛.'
+    },
+    aguachileMixto: {
+        es: 'Una variedad de nuestros mejores aguachiles.',
+        en: 'A variety of our best aguachiles.',
+        pt: 'Uma variedade de nossos melhores aguachiles.',
+        fr: 'Une variété de nos meilleurs aguachiles.',
+        zh: '我们最好的各种水上辣椒。',
+        ru: 'Разнообразие наших лучших агуачилес.',
+        ko: '최고의 아과칠리 모음.'
+    },
+    coctelCamaron: {
+        es: 'Clásico cóctel de camarón con salsa de tomate y aguacate.',
+        en: 'Classic shrimp cocktail with tomato sauce and avocado.',
+        pt: 'Coquetel clássico de camarão com molho de tomate e abacate.',
+        fr: 'Cocktail de crevettes classique avec sauce tomate et avocat.',
+        zh: '经典的虾鸡尾酒配番茄酱和鳄梨。',
+        ru: 'Классический креветочный коктейль с томатным соусом и авокадо.',
+        ko: '토마토 소스와 아보카도를 곁들인 클래식 새우 칵테일.'
+    },
+    coctelCamaronPulpo: {
+        es: 'La combinación perfecta de camarón y pulpo.',
+        en: 'The perfect combination of shrimp and octopus.',
+        pt: 'A combinação perfeita de camarão e polvo.',
+        fr: 'La combinaison parfaite de crevettes et de poulpe.',
+        zh: '虾和章鱼的完美结合。',
+        ru: 'Идеальное сочетание креветок и осьминога.',
+        ko: '새우와 문어의 완벽한 조화.'
+    },
+    campechana: {
+        es: 'Camarón cocido, crudo, pulpo y ostión.',
+        en: 'Cooked shrimp, raw shrimp, octopus, and oyster.',
+        pt: 'Camarão cozido, cru, polvo e ostra.',
+        fr: 'Crevettes cuites, crues, poulpe et huître.',
+        zh: '熟虾、生虾、章鱼和牡蛎。',
+        ru: 'Вареные креветки, сырые креветки, осьминог и устрица.',
+        ko: '익힌 새우, 생새우, 문어, 굴.'
+    },
+    molcajete: {
+        es: 'Camarón cocido, crudo, pulpo, callo de hacha y aguacate.',
+        en: 'Cooked shrimp, raw shrimp, octopus, scallops, and avocado.',
+        pt: 'Camarão cozido, cru, polvo, vieiras e abacate.',
+        fr: 'Crevettes cuites, crues, poulpe, pétoncles et avocat.',
+        zh: '熟虾、生虾、章鱼、扇贝和鳄梨。',
+        ru: 'Вареные креветки, сырые креветки, осьминог, гребешки и авокадо.',
+        ko: '익힌 새우, 생새우, 문어, 가리비, 아보카도.'
+    },
+    botana: {
+        es: 'Camarón cocido, crudo, pulpo, callo de hacha y pepino.',
+        en: 'Cooked shrimp, raw shrimp, octopus, scallops, and cucumber.',
+        pt: 'Camarão cozido, cru, polvo, vieiras e pepino.',
+        fr: 'Crevettes cuites, crues, poulpe, pétoncles et concombre.',
+        zh: '熟虾、生虾、章鱼、扇贝和黄瓜。',
+        ru: 'Вареные креветки, сырые креветки, осьминог, гребешки и огурец.',
+        ko: '익힌 새우, 생새우, 문어, 가리비, 오이.'
+    },
+    torreMariscos: {
+        es: 'Capas de ceviche de pescado, camarón, pulpo y callo.',
+        en: 'Layers of fish ceviche, shrimp, octopus, and scallops.',
+        pt: 'Camadas de ceviche de peixe, camarão, polvo e vieiras.',
+        fr: 'Couches de ceviche de poisson, crevettes, poulpe et pétoncles.',
+        zh: '一层层的鱼酸橘汁腌鱼，虾，章鱼和扇贝。',
+        ru: 'Слои севиче из рыбы, креветок, осьминога и гребешков.',
+        ko: '생선 세비체, 새우, 문어, 가리비 층.'
+    }
+}
+
 export const menuData: MenuItem[] = [
-  {
-    id: 'tacos-al-pastor',
-    name: { 
-      es: 'Tacos al Pastor', 
-      en: 'Al Pastor Tacos',
-      pt: 'Tacos Al Pastor',
-      fr: 'Tacos Al Pastor',
-      zh: '牧师玉米饼',
-      ru: 'Такос аль Пастор',
-      ko: '타코 알 파스토르'
-    },
-    description: {
-      es: 'Finas láminas de cerdo marinado en achiote, asadas en trompo vertical, servidas con piña, cebolla y cilantro.',
-      en: 'Thinly sliced pork marinated in achiote, spit-grilled, served with pineapple, onion, and cilantro.',
-      pt: 'Fatias finas de porco marinado em achiote, grelhadas no espeto, servidas com abacaxi, cebola e coentro.',
-      fr: 'Fines tranches de porc mariné à l\'achiote, grillées à la broche, servies avec ananas, oignon et coriandre.',
-      zh: '用胭脂树红腌制的薄猪肉片，垂直烤制，配以菠萝、洋葱和香菜。',
-      ru: 'Тонко нарезанная свинина, маринованная в аннато, приготовленная на вертеле, подается с ананасом, луком и кинзой.',
-      ko: '아치오테에 재운 얇게 썬 돼지고기를 꼬치에 구워 파인애플, 양파, 고수와 함께 제공합니다.'
-    },
-    price: 180,
-    category: 'main-courses',
-    image: 'tacos-al-pastor',
-    allergens: ['gluten'],
-  },
-  {
-    id: 'ceviche-acapulco',
-    name: { 
-      es: 'Ceviche Acapulco', 
-      en: 'Acapulco-Style Ceviche',
-      pt: 'Ceviche Estilo Acapulco',
-      fr: 'Ceviche Façon Acapulco',
-      zh: '阿卡普尔科式酸橘汁腌鱼',
-      ru: 'Севиче в стиле Акапулько',
-      ko: '아카풀코 스타일 세비체'
-    },
-    description: {
-      es: 'Pescado fresco marinado en jugo de lima, con jitomate, cebolla, cilantro y un toque de aguacate.',
-      en: 'Fresh fish cured in lime juice, with tomato, onion, cilantro, and a touch of avocado.',
-      pt: 'Peixe fresco curado em suco de limão, com tomate, cebola, coentro e um toque de abacate.',
-      fr: 'Poisson frais mariné au jus de citron vert, avec tomate, oignon, coriandre et une touche d\'avocat.',
-      zh: '新鲜的鱼肉用青柠汁腌制，配以番茄、洋葱、香菜和少许牛油果。',
-      ru: 'Свежая рыба, маринованная в соке лайма, с помидорами, луком, кинзой и ноткой авокадо.',
-      ko: '신선한 생선을 라임 주스에 절여 토마토, 양파, 고수, 아보카도를 곁들였습니다.'
-    },
-    price: 220,
-    category: 'appetizers',
-    image: 'ceviche-acapulco',
-    allergens: ['shellfish'],
-  },
-  {
-    id: 'mole-poblano',
-    name: { 
-      es: 'Mole Poblano de Guajolote', 
-      en: 'Turkey in Mole Poblano',
-      pt: 'Peru em Mole Poblano',
-      fr: 'Dinde au Mole Poblano',
-      zh: '波布拉诺火鸡',
-      ru: 'Индейка в соусе Моле Поблано',
-      ko: '몰레 포블라노 칠면조'
-    },
-    description: {
-      es: 'Pechuga de pavo bañada en nuestro mole de la casa con más de 30 ingredientes, servido con arroz y ajonjolí tostado.',
-      en: 'Turkey breast bathed in our house-made mole with over 30 ingredients, served with rice and toasted sesame seeds.',
-      pt: 'Peito de peru banhado em nosso mole caseiro com mais de 30 ingredientes, servido com arroz e gergelim torrado.',
-      fr: 'Poitrine de dinde nappée de notre mole maison avec plus de 30 ingrédients, servie avec du riz et des graines de sésame grillées.',
-      zh: '火鸡胸肉浸在我们自制的酱汁中，该酱汁包含30多种成分，配以米饭和烤芝麻。',
-      ru: 'Грудка индейки в нашем домашнем соусе моле из более чем 30 ингредиентов, подается с рисом и поджаренным кунжутом.',
-      ko: '30가지 이상의 재료로 만든 하우스 메이드 몰레 소스를 곁들인 칠면조 가슴살, 밥과 구운 참깨와 함께 제공됩니다.'
-    },
-    price: 350,
-    category: 'main-courses',
-    image: 'mole-poblano',
-    allergens: ['nuts', 'gluten'],
-  },
-  {
-    id: 'sopa-de-tortilla',
-    name: { 
-      es: 'Sopa de Tortilla', 
-      en: 'Tortilla Soup',
-      pt: 'Sopa de Tortilha',
-      fr: 'Soupe de Tortilla',
-      zh: '玉米饼汤',
-      ru: 'Суп из тортильи',
-      ko: '토르티야 수프'
-    },
-    description: {
-      es: 'Caldo de jitomate y chiles secos con tiras de tortilla frita, aguacate, queso fresco y crema.',
-      en: 'Tomato and dried chili broth with fried tortilla strips, avocado, fresh cheese, and cream.',
-      pt: 'Caldo de tomate e pimenta seca com tiras de tortilha frita, abacate, queijo fresco e creme.',
-      fr: 'Bouillon de tomates et de piments séchés avec des lanières de tortilla frites, de l\'avocat, du fromage frais et de la crème.',
-      zh: '番茄和干辣椒汤，配以炸玉米饼条、牛油果、新鲜奶酪和奶油。',
-      ru: 'Томатный бульон с сушеными чили, с жареными полосками тортильи, авокадо, свежим сыром и сливками.',
-      ko: '토마토와 말린 칠리 국물에 튀긴 토르티야 스트립, 아보카도, 신선한 치즈, 크림을 곁들였습니다.'
-    },
-    price: 150,
-    category: 'appetizers',
-    image: 'sopa-de-tortilla',
-    allergens: ['dairy', 'gluten'],
-  },
-  {
-    id: 'churros-con-chocolate',
-    name: { 
-      es: 'Churros con Chocolate', 
-      en: 'Churros with Chocolate',
-      pt: 'Churros com Chocolate',
-      fr: 'Churros au Chocolat',
-      zh: '油条配巧克力',
-      ru: 'Чуррос с шоколадом',
-      ko: '초콜릿을 곁들인 츄러스'
-    },
-    description: {
-      es: 'Churros crujientes espolvoreados con azúcar y canela, acompañados de un dip de chocolate mexicano espeso.',
-      en: 'Crispy churros dusted with sugar and cinnamon, served with a thick Mexican chocolate dipping sauce.',
-      pt: 'Churros crocantes polvilhados com açúcar e canela, servidos com um espesso molho de chocolate mexicano.',
-      fr: 'Churros croustillants saupoudrés de sucre et de cannelle, servis avec une sauce épaisse au chocolat mexicain.',
-      zh: '酥脆的油条撒上糖和肉桂，配以浓稠的墨西哥巧克力酱。',
-      ru: 'Хрустящие чуррос, посыпанные сахаром и корицей, подаются с густым мексиканским шоколадным соусом.',
-      ko: '설탕과 계피를 뿌린 바삭한 츄러스, 진한 멕시코 초콜릿 디핑 소스와 함께 제공됩니다.'
-    },
-    price: 130,
-    category: 'desserts',
-    image: 'churros-con-chocolate',
-    allergens: ['gluten', 'dairy'],
-  },
-  {
-    id: 'margarita-dorada',
-    name: { 
-      es: 'Margarita Dorada', 
-      en: 'Golden Margarita',
-      pt: 'Margarita Dourada',
-      fr: 'Margarita Dorée',
-      zh: '金色玛格丽特',
-      ru: 'Золотая Маргарита',
-      ko: '골든 마가리타'
-    },
-    description: {
-      es: 'Nuestra margarita de autor con tequila reposado premium, Cointreau, jugo de lima fresco y un toque de néctar de agave.',
-      en: 'Our signature margarita with premium reposado tequila, Cointreau, fresh lime juice, and a touch of agave nectar.',
-      pt: 'Nossa margarita exclusiva com tequila reposado premium, Cointreau, suco de limão fresco e um toque de néctar de agave.',
-      fr: 'Notre margarita signature avec de la tequila reposado premium, du Cointreau, du jus de citron vert frais et une touche de nectar d\'agave.',
-      zh: '我们的招牌玛格丽特，采用优质陈年龙舌兰酒、君度酒、鲜榨青柠汁和少许龙舌兰花蜜调制而成。',
-      ru: 'Наш фирменный коктейль "Маргарита" с премиальной текилой репосадо, Куантро, свежевыжатым соком лайма и ноткой нектара агавы.',
-      ko: '프리미엄 레포사도 데킬라, 코앵트로, 신선한 라임 주스, 아가베 넥타르를 가미한 시그니처 마가리타.'
-    },
-    price: 190,
-    category: 'drinks',
-    image: 'margarita-dorada',
-    allergens: [],
-  },
-  {
-    id: 'esquites-elegantes',
-    name: { 
-      es: 'Esquites Elegantes', 
-      en: 'Elegant Corn Esquites',
-      pt: 'Esquites Elegantes de Milho',
-      fr: 'Esquites de Maïs Élégants',
-      zh: '优雅的玉米沙拉',
-      ru: 'Элегантные Эскитес из Кукурузы',
-      ko: '엘레강트 옥수수 에스키테스'
-    },
-    description: {
-      es: 'Granos de elote salteados con epazote y chile de árbol, servidos con mayonesa de chipotle, queso cotija y polvo de chiles.',
-      en: 'Sautéed corn kernels with epazote and chile de árbol, served with chipotle mayonnaise, cotija cheese, and chili powder.',
-      pt: 'Grãos de milho salteados com epazote e pimenta de árbol, servidos com maionese de chipotle, queijo cotija e pimenta em pó.',
-      fr: 'Grains de maïs sautés à l\'épazote et au piment de árbol, servis avec une mayonnaise au chipotle, du fromage cotija et de la poudre de piment.',
-      zh: '用土荆芥和树辣椒炒制的玉米粒，配以墨西哥辣椒蛋黄酱、科蒂哈奶酪和辣椒粉。',
-      ru: 'Обжаренные зерна кукурузы с эпазоте и чили де арболь, подаются с майонезом из чипотле, сыром котиха и порошком чили.',
-      ko: '에파조테와 칠리 데 아르볼과 함께 볶은 옥수수 알갱이, 치폴레 마요네즈, 코티하 치즈, 칠리 파우더와 함께 제공됩니다.'
-    },
-    price: 160,
-    category: 'appetizers',
-    image: 'esquites-elegantes',
-    allergens: ['dairy'],
-  },
-  {
-    id: 'pescado-zarandeado',
-    name: { 
-      es: 'Pescado Zarandeado', 
-      en: 'Zarandeado-Style Fish',
-      pt: 'Peixe Estilo Zarandeado',
-      fr: 'Poisson Façon Zarandeado',
-      zh: '萨兰迪亚多式烤鱼',
-      ru: 'Рыба в стиле Сарандеадо',
-      ko: '사란데아도 스타일 생선'
-    },
-    description: {
-      es: 'Huachinango entero marinado en una salsa de chiles y especias, asado a las brasas y servido con tortillas calientes.',
-      en: 'Whole red snapper marinated in a chili and spice sauce, grilled over charcoal, and served with warm tortillas.',
-      pt: 'Pargo inteiro marinado em molho de pimenta e especiarias, grelhado no carvão e servido com tortilhas quentes.',
-      fr: 'Vivaneau entier mariné dans une sauce aux piments et aux épices, grillé au charbon de bois et servi avec des tortillas chaudes.',
-      zh: '整条红鲷鱼用辣椒和香料酱腌制，在炭火上烤熟，配以热玉米饼。',
-      ru: 'Целый красный окунь, маринованный в соусе из чили и специй, приготовленный на углях и поданный с теплыми тортильями.',
-      ko: '칠리와 향신료 소스에 재운 통붉돔을 숯불에 구워 따뜻한 토르티야와 함께 제공합니다.'
-    },
-    price: 450,
-    category: 'main-courses',
-    image: 'pescado-zarandeado',
-    allergens: ['gluten'],
-  },
-  {
-    id: 'pastel-de-tres-leches',
-    name: { 
-      es: 'Pastel de Tres Leches', 
-      en: 'Tres Leches Cake',
-      pt: 'Bolo Tres Leches',
-      fr: 'Gâteau Tres Leches',
-      zh: '三奶蛋糕',
-      ru: 'Торт "Три молока"',
-      ko: '트레스 레체스 케이크'
-    },
-    description: {
-      es: 'Bizcocho esponjoso bañado en una mezcla de tres leches, cubierto con merengue italiano y canela.',
-      en: 'Spongy cake soaked in a three-milk mixture, topped with Italian meringue and cinnamon.',
-      pt: 'Bolo esponjoso embebido em uma mistura de três leites, coberto com merengue italiano e canela.',
-      fr: 'Gâteau éponge imbibé d\'un mélange de trois laits, garni de meringue italienne et de cannelle.',
-      zh: '浸泡在三种牛奶混合物中的海绵蛋糕，上面覆盖着意大利蛋白酥和肉桂。',
-      ru: 'Бисквит, пропитанный смесью из трех видов молока, покрытый итальянской меренгой и корицей.',
-      ko: '세 가지 우유 혼합물에 적신 스폰지 케이크, 이탈리안 머랭과 계피를 얹었습니다.'
-    },
-    price: 140,
-    category: 'desserts',
-    image: 'pastel-de-tres-leches',
-    allergens: ['gluten', 'dairy'],
-  },
-  {
-    id: 'agua-de-horchata',
-    name: { 
-      es: 'Agua de Horchata con Coco', 
-      en: 'Coconut Horchata',
-      pt: 'Horchata de Coco',
-      fr: 'Horchata à la Noix de Coco',
-      zh: '椰子欧洽塔',
-      ru: 'Кокосовая Орчата',
-      ko: '코코넛 오르차타'
-    },
-    description: {
-      es: 'Bebida refrescante de arroz y canela con un toque de coco tostado y vainilla de Papantla.',
-      en: 'Refreshing rice and cinnamon drink with a hint of toasted coconut and Papantla vanilla.',
-      pt: 'Bebida refrescante de arroz e canela com um toque de coco torrado e baunilha de Papantla.',
-      fr: 'Boisson rafraîchissante à base de riz et de cannelle avec une touche de noix de coco grillée et de vanille de Papantla.',
-      zh: '清爽的米肉桂饮料，带有烤椰子和巴潘特拉香草的味道。',
-      ru: 'Освежающий напиток из риса и корицы с ноткой поджаренного кокоса и ванили из Папантлы.',
-      ko: '구운 코코넛과 파판틀라 바닐라 향이 가미된 상쾌한 쌀과 계피 음료.'
-    },
-    price: 90,
-    category: 'drinks',
-    image: 'agua-de-horchata',
-    allergens: [],
-  }
+  // CEVICHES
+  { id: 'ceviche-pescado-chico', name: { es: 'Ceviche de Pescado (Chico)', en: 'Fish Ceviche (Small)', pt: 'Ceviche de Peixe (Pequeno)', fr: 'Ceviche de Poisson (Petit)', zh: '鱼酸橘汁腌鱼 (小)', ru: 'Севиче из рыбы (маленькое)', ko: '생선 세비체 (소)' }, description: desc.cevichePescado, price: 130, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-pescado-mediano', name: { es: 'Ceviche de Pescado (Mediano)', en: 'Fish Ceviche (Medium)', pt: 'Ceviche de Peixe (Médio)', fr: 'Ceviche de Poisson (Moyen)', zh: '鱼酸橘汁腌鱼 (中)', ru: 'Севиче из рыбы (среднее)', ko: '생선 세비체 (중)' }, description: desc.cevichePescado, price: 210, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-pescado-grande', name: { es: 'Ceviche de Pescado (Grande)', en: 'Fish Ceviche (Large)', pt: 'Ceviche de Peixe (Grande)', fr: 'Ceviche de Poisson (Grand)', zh: '鱼酸橘汁腌鱼 (大)', ru: 'Севиче из рыбы (большое)', ko: '생선 세비체 (대)' }, description: desc.cevichePescado, price: 280, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-cocido-chico', name: { es: 'Ceviche de Camarón Cocido (Chico)', en: 'Cooked Shrimp Ceviche (Small)', pt: 'Ceviche de Camarão Cozido (Pequeno)', fr: 'Ceviche de Crevettes Cuites (Petit)', zh: '熟虾酸橘汁腌鱼 (小)', ru: 'Севиче из вареных креветок (маленькое)', ko: '익힌 새우 세비체 (소)' }, description: desc.cevicheCamaronCocido, price: 140, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-cocido-mediano', name: { es: 'Ceviche de Camarón Cocido (Mediano)', en: 'Cooked Shrimp Ceviche (Medium)', pt: 'Ceviche de Camarão Cozido (Médio)', fr: 'Ceviche de Crevettes Cuites (Moyen)', zh: '熟虾酸橘汁腌鱼 (中)', ru: 'Севиче из вареных креветок (среднее)', ko: '익힌 새우 세비체 (중)' }, description: desc.cevicheCamaronCocido, price: 220, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-cocido-grande', name: { es: 'Ceviche de Camarón Cocido (Grande)', en: 'Cooked Shrimp Ceviche (Large)', pt: 'Ceviche de Camarão Cozido (Grande)', fr: 'Ceviche de Crevettes Cuites (Grand)', zh: '熟虾酸橘汁腌鱼 (大)', ru: 'Севиче из вареных креветок (большое)', ko: '익힌 새우 세비체 (대)' }, description: desc.cevicheCamaronCocido, price: 300, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-crudo-chico', name: { es: 'Ceviche de Camarón Crudo (Chico)', en: 'Raw Shrimp Ceviche (Small)', pt: 'Ceviche de Camarão Cru (Pequeno)', fr: 'Ceviche de Crevettes Crues (Petit)', zh: '生虾酸橘汁腌鱼 (小)', ru: 'Севиче из сырых креветок (маленькое)', ko: '생새우 세비체 (소)' }, description: desc.cevicheCamaronCrudo, price: 140, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-crudo-mediano', name: { es: 'Ceviche de Camarón Crudo (Mediano)', en: 'Raw Shrimp Ceviche (Medium)', pt: 'Ceviche de Camarão Cru (Médio)', fr: 'Ceviche de Crevettes Crues (Moyen)', zh: '生虾酸橘汁腌鱼 (中)', ru: 'Севиче из сырых креветок (среднее)', ko: '생새우 세비체 (중)' }, description: desc.cevicheCamaronCrudo, price: 220, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-camaron-crudo-grande', name: { es: 'Ceviche de Camarón Crudo (Grande)', en: 'Raw Shrimp Ceviche (Large)', pt: 'Ceviche de Camarão Cru (Grande)', fr: 'Ceviche de Crevettes Crues (Grand)', zh: '生虾酸橘汁腌鱼 (大)', ru: 'Севиче из сырых креветок (большое)', ko: '생새우 세비체 (대)' }, description: desc.cevicheCamaronCrudo, price: 300, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mixto-chico', name: { es: 'Ceviche Mixto (Chico)', en: 'Mixed Ceviche (Small)', pt: 'Ceviche Misto (Pequeno)', fr: 'Ceviche Mixte (Petit)', zh: '混合酸橘汁腌鱼 (小)', ru: 'Смешанное севиче (маленькое)', ko: '믹스 세비체 (소)' }, description: desc.cevicheMixto, price: 140, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mixto-mediano', name: { es: 'Ceviche Mixto (Mediano)', en: 'Mixed Ceviche (Medium)', pt: 'Ceviche Misto (Médio)', fr: 'Ceviche Mixte (Moyen)', zh: '混合酸橘汁腌鱼 (中)', ru: 'Смешанное севиче (среднее)', ko: '믹스 세비체 (중)' }, description: desc.cevicheMixto, price: 220, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mixto-grande', name: { es: 'Ceviche Mixto (Grande)', en: 'Mixed Ceviche (Large)', pt: 'Ceviche Misto (Grande)', fr: 'Ceviche Mixte (Grand)', zh: '混合酸橘汁腌鱼 (大)', ru: 'Смешанное севиче (большое)', ko: '믹스 세비체 (대)' }, description: desc.cevicheMixto, price: 300, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-pulpo-chico', name: { es: 'Ceviche de Pulpo (Chico)', en: 'Octopus Ceviche (Small)', pt: 'Ceviche de Polvo (Pequeno)', fr: 'Ceviche de Poulpe (Petit)', zh: '章鱼酸橘汁腌鱼 (小)', ru: 'Севиче из осьминога (маленькое)', ko: '문어 세비체 (소)' }, description: desc.cevichePulpo, price: 150, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-pulpo-mediano', name: { es: 'Ceviche de Pulpo (Mediano)', en: 'Octopus Ceviche (Medium)', pt: 'Ceviche de Polvo (Médio)', fr: 'Ceviche de Poulpe (Moyen)', zh: '章鱼酸橘汁腌鱼 (中)', ru: 'Севиче из осьминога (среднее)', ko: '문어 세비체 (중)' }, description: desc.cevichePulpo, price: 240, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-pulpo-grande', name: { es: 'Ceviche de Pulpo (Grande)', en: 'Octopus Ceviche (Large)', pt: 'Ceviche de Polvo (Grande)', fr: 'Ceviche de Poulpe (Grand)', zh: '章鱼酸橘汁腌鱼 (大)', ru: 'Севиче из осьминога (большое)', ko: '문어 세비체 (대)' }, description: desc.cevichePulpo, price: 340, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-especial-chico', name: { es: 'Ceviche Especial (Chico)', en: 'Special Ceviche (Small)', pt: 'Ceviche Especial (Pequeno)', fr: 'Ceviche Spécial (Petit)', zh: '特别酸橘汁腌鱼 (小)', ru: 'Особое севиче (маленькое)', ko: '스페셜 세비체 (소)' }, description: desc.cevicheEspecial, price: 160, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-especial-mediano', name: { es: 'Ceviche Especial (Mediano)', en: 'Special Ceviche (Medium)', pt: 'Ceviche Especial (Médio)', fr: 'Ceviche Spécial (Moyen)', zh: '特别酸橘汁腌鱼 (中)', ru: 'Особое севиче (среднее)', ko: '스페셜 세비체 (중)' }, description: desc.cevicheEspecial, price: 260, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-especial-grande', name: { es: 'Ceviche Especial (Grande)', en: 'Special Ceviche (Large)', pt: 'Ceviche Especial (Grande)', fr: 'Ceviche Spécial (Grand)', zh: '特别酸橘汁腌鱼 (大)', ru: 'Особое севиче (большое)', ko: '스페셜 세비체 (대)' }, description: desc.cevicheEspecial, price: 360, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mitotero-chico', name: { es: 'Ceviche Mitotero (Chico)', en: 'Mitotero Ceviche (Small)', pt: 'Ceviche Mitotero (Pequeno)', fr: 'Ceviche Mitotero (Petit)', zh: '米托特罗酸橘汁腌鱼 (小)', ru: 'Севиче Митотеро (маленькое)', ko: '미토테로 세비체 (소)' }, description: desc.cevicheMitotero, price: 170, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mitotero-mediano', name: { es: 'Ceviche Mitotero (Mediano)', en: 'Mitotero Ceviche (Medium)', pt: 'Ceviche Mitotero (Médio)', fr: 'Ceviche Mitotero (Moyen)', zh: '米托特罗酸橘汁腌鱼 (中)', ru: 'Севиче Митотеро (среднее)', ko: '미토테로 세비체 (중)' }, description: desc.cevicheMitotero, price: 280, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-mitotero-grande', name: { es: 'Ceviche Mitotero (Grande)', en: 'Mitotero Ceviche (Large)', pt: 'Ceviche Mitotero (Grande)', fr: 'Ceviche Mitotero (Grand)', zh: '米托特罗酸橘汁腌鱼 (大)', ru: 'Севиче Митотеро (большое)', ko: '미토테로 세비체 (대)' }, description: desc.cevicheMitotero, price: 380, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-callo-chico', name: { es: 'Ceviche de Callo (Chico)', en: 'Scallop Ceviche (Small)', pt: 'Ceviche de Vieiras (Pequeno)', fr: 'Ceviche de Pétoncles (Petit)', zh: '扇贝酸橘汁腌鱼 (小)', ru: 'Севиче из гребешков (маленькое)', ko: '가리비 세비체 (소)' }, description: desc.cevicheCallo, price: 190, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-callo-mediano', name: { es: 'Ceviche de Callo (Mediano)', en: 'Scallop Ceviche (Medium)', pt: 'Ceviche de Vieiras (Médio)', fr: 'Ceviche de Pétoncles (Moyen)', zh: '扇贝酸橘汁腌鱼 (中)', ru: 'Севиче из гребешков (среднее)', ko: '가리비 세비체 (중)' }, description: desc.cevicheCallo, price: 320, category: 'ceviches', image: '', allergens: ['shellfish'] },
+  { id: 'ceviche-callo-grande', name: { es: 'Ceviche de Callo (Grande)', en: 'Scallop Ceviche (Large)', pt: 'Ceviche de Vieiras (Grande)', fr: 'Ceviche de Pétoncles (Grand)', zh: '扇贝酸橘汁腌鱼 (大)', ru: 'Севиче из гребешков (большое)', ko: '가리비 세비체 (대)' }, description: desc.cevicheCallo, price: 420, category: 'ceviches', image: '', allergens: ['shellfish'] },
+
+  // AGUACHILES
+  { id: 'aguachile-verde-chico', name: { es: 'Aguachile Verde (Chico)', en: 'Green Aguachile (Small)', pt: 'Aguachile Verde (Pequeno)', fr: 'Aguachile Vert (Petit)', zh: '绿色阿瓜奇莱 (小)', ru: 'Зеленый агуачиле (маленький)', ko: '그린 아과칠레 (소)' }, description: desc.aguachileVerde, price: 150, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-verde-mediano', name: { es: 'Aguachile Verde (Mediano)', en: 'Green Aguachile (Medium)', pt: 'Aguachile Verde (Médio)', fr: 'Aguachile Vert (Moyen)', zh: '绿色阿瓜奇莱 (中)', ru: 'Зеленый агуачиле (средний)', ko: '그린 아과칠레 (중)' }, description: desc.aguachileVerde, price: 240, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-verde-grande', name: { es: 'Aguachile Verde (Grande)', en: 'Green Aguachile (Large)', pt: 'Aguachile Verde (Grande)', fr: 'Aguachile Vert (Grand)', zh: '绿色阿瓜奇莱 (大)', ru: 'Зеленый агуачиле (большой)', ko: '그린 아과칠레 (대)' }, description: desc.aguachileVerde, price: 330, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-rojo-chico', name: { es: 'Aguachile Rojo (Chico)', en: 'Red Aguachile (Small)', pt: 'Aguachile Vermelho (Pequeno)', fr: 'Aguachile Rouge (Petit)', zh: '红色阿瓜奇莱 (小)', ru: 'Красный агуачиле (маленький)', ko: '레드 아과칠레 (소)' }, description: desc.aguachileRojo, price: 150, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-rojo-mediano', name: { es: 'Aguachile Rojo (Mediano)', en: 'Red Aguachile (Medium)', pt: 'Aguachile Vermelho (Médio)', fr: 'Aguachile Rouge (Moyen)', zh: '红色阿瓜奇莱 (中)', ru: 'Красный агуачиле (средний)', ko: '레드 아과칠레 (중)' }, description: desc.aguachileRojo, price: 240, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-rojo-grande', name: { es: 'Aguachile Rojo (Grande)', en: 'Red Aguachile (Large)', pt: 'Aguachile Vermelho (Grande)', fr: 'Aguachile Rouge (Grand)', zh: '红色阿瓜奇莱 (大)', ru: 'Красный агуачиле (большой)', ko: '레드 아과칠레 (대)' }, description: desc.aguachileRojo, price: 330, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-negro-chico', name: { es: 'Aguachile Negro (Chico)', en: 'Black Aguachile (Small)', pt: 'Aguachile Preto (Pequeno)', fr: 'Aguachile Noir (Petit)', zh: '黑色阿瓜奇莱 (小)', ru: 'Черный агуачиле (маленький)', ko: '블랙 아과칠레 (소)' }, description: desc.aguachileNegro, price: 160, category: 'aguachiles', image: '', allergens: ['shellfish', 'soy'] },
+  { id: 'aguachile-negro-mediano', name: { es: 'Aguachile Negro (Mediano)', en: 'Black Aguachile (Medium)', pt: 'Aguachile Preto (Médio)', fr: 'Aguachile Noir (Moyen)', zh: '黑色阿瓜奇莱 (中)', ru: 'Черный агуачиле (средний)', ko: '블랙 아과칠레 (중)' }, description: desc.aguachileNegro, price: 260, category: 'aguachiles', image: '', allergens: ['shellfish', 'soy'] },
+  { id: 'aguachile-negro-grande', name: { es: 'Aguachile Negro (Grande)', en: 'Black Aguachile (Large)', pt: 'Aguachile Preto (Grande)', fr: 'Aguachile Noir (Grand)', zh: '黑色阿瓜奇莱 (大)', ru: 'Черный агуачиле (большой)', ko: '블랙 아과칠레 (대)' }, description: desc.aguachileNegro, price: 350, category: 'aguachiles', image: '', allergens: ['shellfish', 'soy'] },
+  { id: 'aguachile-mango-chico', name: { es: 'Aguachile de Mango (Chico)', en: 'Mango Aguachile (Small)', pt: 'Aguachile de Manga (Pequeno)', fr: 'Aguachile à la Mangue (Petit)', zh: '芒果阿瓜奇莱 (小)', ru: 'Агуачиле с манго (маленький)', ko: '망고 아과칠레 (소)' }, description: desc.aguachileMango, price: 160, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-mango-mediano', name: { es: 'Aguachile de Mango (Mediano)', en: 'Mango Aguachile (Medium)', pt: 'Aguachile de Manga (Médio)', fr: 'Aguachile à la Mangue (Moyen)', zh: '芒果阿瓜奇莱 (中)', ru: 'Агуачиле с манго (средний)', ko: '망고 아과칠레 (중)' }, description: desc.aguachileMango, price: 260, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-mango-grande', name: { es: 'Aguachile de Mango (Grande)', en: 'Mango Aguachile (Large)', pt: 'Aguachile de Manga (Grande)', fr: 'Aguachile à la Mangue (Grand)', zh: '芒果阿瓜奇莱 (大)', ru: 'Агуачиле с манго (большой)', ko: '망고 아과칠레 (대)' }, description: desc.aguachileMango, price: 350, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-chiltepin-chico', name: { es: 'Aguachile Chiltepín (Chico)', en: 'Chiltepin Aguachile (Small)', pt: 'Aguachile Chiltepin (Pequeno)', fr: 'Aguachile Chiltepin (Petit)', zh: '奇尔特平阿瓜奇莱 (小)', ru: 'Агуачиле с чилтепином (маленький)', ko: '칠테핀 아과칠레 (소)' }, description: desc.aguachileChiltepin, price: 170, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-chiltepin-mediano', name: { es: 'Aguachile Chiltepín (Mediano)', en: 'Chiltepin Aguachile (Medium)', pt: 'Aguachile Chiltepin (Médio)', fr: 'Aguachile Chiltepin (Moyen)', zh: '奇尔特平阿瓜奇莱 (中)', ru: 'Агуачиле с чилтепином (средний)', ko: '칠테핀 아과칠레 (중)' }, description: desc.aguachileChiltepin, price: 280, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-chiltepin-grande', name: { es: 'Aguachile Chiltepín (Grande)', en: 'Chiltepin Aguachile (Large)', pt: 'Aguachile Chiltepin (Grande)', fr: 'Aguachile Chiltepin (Grand)', zh: '奇尔特平阿瓜奇莱 (大)', ru: 'Агуачиле с чилтепином (большой)', ko: '칠테핀 아과칠레 (대)' }, description: desc.aguachileChiltepin, price: 380, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-mixto-chico', name: { es: 'Mixto (Chico)', en: 'Mixed Aguachile (Small)', pt: 'Misto (Pequeno)', fr: 'Mixte (Petit)', zh: '混合阿瓜奇莱 (小)', ru: 'Смешанный агуачиле (маленький)', ko: '믹스 아과칠레 (소)' }, description: desc.aguachileMixto, price: 180, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-mixto-mediano', name: { es: 'Mixto (Mediano)', en: 'Mixed Aguachile (Medium)', pt: 'Misto (Médio)', fr: 'Mixte (Moyen)', zh: '混合阿瓜奇莱 (中)', ru: 'Смешанный агуачиле (средний)', ko: '믹스 아과칠레 (중)' }, description: desc.aguachileMixto, price: 290, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  { id: 'aguachile-mixto-grande', name: { es: 'Mixto (Grande)', en: 'Mixed Aguachile (Large)', pt: 'Misto (Grande)', fr: 'Mixte (Grand)', zh: '混合阿瓜奇莱 (大)', ru: 'Смешанный агуачиле (большой)', ko: '믹스 아과칠레 (대)' }, description: desc.aguachileMixto, price: 400, category: 'aguachiles', image: '', allergens: ['shellfish'] },
+  
+  // CÓCTELES
+  { id: 'coctel-camaron-chico', name: { es: 'Cóctel de Camarón (Chico)', en: 'Shrimp Cocktail (Small)', pt: 'Coquetel de Camarão (Pequeno)', fr: 'Cocktail de Crevettes (Petit)', zh: '虾鸡尾酒 (小)', ru: 'Креветочный коктейль (маленький)', ko: '새우 칵테일 (소)' }, description: desc.coctelCamaron, price: 140, category: 'cocteles', image: '', allergens: ['shellfish'] },
+  { id: 'coctel-camaron-grande', name: { es: 'Cóctel de Camarón (Grande)', en: 'Shrimp Cocktail (Large)', pt: 'Coquetel de Camarão (Grande)', fr: 'Cocktail de Crevettes (Grand)', zh: '虾鸡尾酒 (大)', ru: 'Креветочный коктейль (большой)', ko: '새우 칵테일 (대)' }, description: desc.coctelCamaron, price: 190, category: 'cocteles', image: '', allergens: ['shellfish'] },
+  { id: 'coctel-camaron-pulpo-chico', name: { es: 'Cóctel de Camarón y Pulpo (Chico)', en: 'Shrimp and Octopus Cocktail (Small)', pt: 'Coquetel de Camarão e Polvo (Pequeno)', fr: 'Cocktail Crevettes et Poulpe (Petit)', zh: '虾和章鱼鸡尾酒 (小)', ru: 'Коктейль из креветок и осьминога (маленький)', ko: '새우와 문어 칵테일 (소)' }, description: desc.coctelCamaronPulpo, price: 150, category: 'cocteles', image: '', allergens: ['shellfish'] },
+  { id: 'coctel-camaron-pulpo-grande', name: { es: 'Cóctel de Camarón y Pulpo (Grande)', en: 'Shrimp and Octopus Cocktail (Large)', pt: 'Coquetel de Camarão e Polvo (Grande)', fr: 'Cocktail Crevettes et Poulpe (Grand)', zh: '虾和章鱼鸡尾酒 (大)', ru: 'Коктейль из креветок и осьминога (большой)', ko: '새우와 문어 칵테일 (대)' }, description: desc.coctelCamaronPulpo, price: 210, category: 'cocteles', image: '', allergens: ['shellfish'] },
+  { id: 'campechana-chico', name: { es: 'Campechana (Chico)', en: 'Campechana (Small)', pt: 'Campechana (Pequeno)', fr: 'Campechana (Petit)', zh: '坎佩切纳 (小)', ru: 'Кампеchana (маленький)', ko: '캄페차나 (소)' }, description: desc.campechana, price: 160, category: 'cocteles', image: '', allergens: ['shellfish'] },
+  { id: 'campechana-grande', name: { es: 'Campechana (Grande)', en: 'Campechana (Large)', pt: 'Campechana (Grande)', fr: 'Campechana (Grand)', zh: '坎佩切纳 (大)', ru: 'Кампеchana (большой)', ko: '캄페차나 (대)' }, description: desc.campechana, price: 230, category: 'cocteles', image: '', allergens: ['shellfish'] },
+
+  // MOLCAJETES
+  { id: 'molcajete-chico', name: { es: 'Molcajete (Chico)', en: 'Molcajete (Small)', pt: 'Molcajete (Pequeno)', fr: 'Molcajete (Petit)', zh: '石臼 (小)', ru: 'Молкажете (маленький)', ko: '몰카헤테 (소)' }, description: desc.molcajete, price: 250, category: 'molcajetes', image: '', allergens: ['shellfish'] },
+  { id: 'molcajete-grande', name: { es: 'Molcajete (Grande)', en: 'Molcajete (Large)', pt: 'Molcajete (Grande)', fr: 'Molcajete (Grand)', zh: '石臼 (大)', ru: 'Молкажете (большой)', ko: '몰카헤테 (대)' }, description: desc.molcajete, price: 350, category: 'molcajetes', image: '', allergens: ['shellfish'] },
+  
+  // BOTANA
+  { id: 'botana-chica', name: { es: 'Botana (Chica)', en: 'Snack (Small)', pt: 'Aperitivo (Pequeno)', fr: 'Collation (Petit)', zh: '小吃 (小)', ru: 'Закуска (маленькая)', ko: '스낵 (소)' }, description: desc.botana, price: 180, category: 'botana', image: '', allergens: ['shellfish'] },
+  { id: 'botana-mediana', name: { es: 'Botana (Mediana)', en: 'Snack (Medium)', pt: 'Aperitivo (Médio)', fr: 'Collation (Moyen)', zh: '小吃 (中)', ru: 'Закуска (средняя)', ko: '스낵 (중)' }, description: desc.botana, price: 290, category: 'botana', image: '', allergens: ['shellfish'] },
+  { id: 'botana-grande', name: { es: 'Botana (Grande)', en: 'Snack (Large)', pt: 'Aperitivo (Grande)', fr: 'Collation (Grand)', zh: '小吃 (大)', ru: 'Закуска (большая)', ko: '스낵 (대)' }, description: desc.botana, price: 400, category: 'botana', image: '', allergens: ['shellfish'] },
+  
+  // TORRES
+  { id: 'torre-mariscos-chica', name: { es: 'Torre de Mariscos (Chica)', en: 'Seafood Tower (Small)', pt: 'Torre de Frutos do Mar (Pequena)', fr: 'Tour de Fruits de Mer (Petit)', zh: '海鲜塔 (小)', ru: 'Башня из морепродуктов (маленькая)', ko: '해물 타워 (소)' }, description: desc.torreMariscos, price: 190, category: 'torres', image: '', allergens: ['shellfish'] },
+  { id: 'torre-mariscos-mediana', name: { es: 'Torre de Mariscos (Mediana)', en: 'Seafood Tower (Medium)', pt: 'Torre de Frutos do Mar (Média)', fr: 'Tour de Fruits de Mer (Moyen)', zh: '海鲜塔 (中)', ru: 'Башня из морепродуктов (средняя)', ko: '해물 타워 (중)' }, description: desc.torreMariscos, price: 310, category: 'torres', image: '', allergens: ['shellfish'] },
+  { id: 'torre-mariscos-grande', name: { es: 'Torre de Mariscos (Grande)', en: 'Seafood Tower (Large)', pt: 'Torre de Frutos do Mar (Grande)', fr: 'Tour de Fruits de Mer (Grand)', zh: '海鲜塔 (大)', ru: 'Башня из морепродуктов (большая)', ko: '해물 타워 (대)' }, description: desc.torreMariscos, price: 420, category: 'torres', image: '', allergens: ['shellfish'] },
+
+  // EXTRAS
+  { id: 'orden-tostadas', name: { es: 'Orden de Tostadas', en: 'Order of Tostadas', pt: 'Ordem de Tostadas', fr: 'Commande de Tostadas', zh: '托斯塔达斯订单', ru: 'Заказ тостад', ko: '토스타다 주문' }, description: { es: 'Crujientes tostadas de maíz.', en: 'Crispy corn tostadas.', pt: 'Tostadas de milho crocantes.', fr: 'Tostadas de maïs croustillantes.', zh: '香脆的玉米托斯塔达斯。', ru: 'Хрустящие кукурузные тостады.', ko: '바삭한 옥수수 토스타다.' }, price: 30, category: 'extras', image: '', allergens: ['gluten'] },
+  { id: 'orden-galletas-saladas', name: { es: 'Orden de Galletas Saladas', en: 'Order of Saltine Crackers', pt: 'Ordem de Bolachas Salgadas', fr: 'Commande de Craquelins Salés', zh: '咸饼干订单', ru: 'Заказ соленых крекеров', ko: '소금 크래커 주문' }, description: { es: 'Galletas saladas para acompañar.', en: 'Saltine crackers to accompany.', pt: 'Bolachas salgadas para acompanhar.', fr: 'Craquelins salés pour accompagner.', zh: '配以咸饼干。', ru: 'Соленые крекеры для сопровождения.', ko: '곁들일 소금 크래커.' }, price: 25, category: 'extras', image: '', allergens: ['gluten'] },
+  { id: 'porcion-aguacate', name: { es: 'Porción de Aguacate', en: 'Side of Avocado', pt: 'Porção de Abacate', fr: 'Portion d\'Avocat', zh: '一份鳄梨', ru: 'Порция авокадо', ko: '아보카도 한 조각' }, description: { es: 'Aguacate fresco en rebanadas.', en: 'Fresh sliced avocado.', pt: 'Abacate fresco fatiado.', fr: 'Avocat frais en tranches.', zh: '新鲜的鳄梨片。', ru: 'Свежий нарезанный авокадо.', ko: '신선하게 썬 아보카도.' }, price: 40, category: 'extras', image: '', allergens: [] },
+  { id: 'vaso-caldo-camaron', name: { es: 'Vaso de Caldo de Camarón', en: 'Glass of Shrimp Broth', pt: 'Copo de Caldo de Camarão', fr: 'Verre de Bouillon de Crevettes', zh: '一杯虾汤', ru: 'Стакан креветочного бульона', ko: '새우 국물 한 잔' }, description: { es: 'Caldo de camarón caliente y reconfortante.', en: 'Warm and comforting shrimp broth.', pt: 'Caldo de camarão quente e reconfortante.', fr: 'Bouillon de crevettes chaud et réconfortant.', zh: '温暖舒适的虾汤。', ru: 'Теплый и утешительный креветочный бульон.', ko: '따뜻하고 위로가 되는 새우 국물.' }, price: 50, category: 'extras', image: '', allergens: ['shellfish'] },
+  { id: 'salsas-casa', name: { es: 'Salsas de la Casa', en: 'House Salsas', pt: 'Molhos da Casa', fr: 'Sauces Maison', zh: '招牌萨尔萨', ru: 'Домашние соусы', ko: '하우스 살사' }, description: { es: 'Habanero y Chiltepín.', en: 'Habanero and Chiltepin.', pt: 'Habanero e Chiltepin.', fr: 'Habanero et Chiltepin.', zh: '哈瓦那辣椒和奇尔特平辣椒。', ru: 'Хабанеро и чилтепин.', ko: '하바네로와 칠테핀.' }, price: 20, category: 'extras', image: '', allergens: [] },
 ];

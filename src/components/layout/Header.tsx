@@ -19,7 +19,7 @@ export default function Header() {
         <div className="flex-1 flex items-center">
            <a href="/" className="flex items-center space-x-2">
             <Fish className="h-6 w-6 text-primary" />
-            <span className="font-headline text-2xl font-bold">MARISCOS CULICHI</span>
+            <span className="font-headline text-2xl font-bold">MARISCOS EL CULICHI</span>
           </a>
         </div>
 

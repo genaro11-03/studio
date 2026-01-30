@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { ShoppingBag, Trash2, Plus, Minus } from "lucide-react"
 import { useAppContext } from "@/contexts/AppContext"
 import { Button } from "@/components/ui/button"
@@ -15,7 +14,6 @@ import {
 } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { PlaceHolderImages } from "@/lib/placeholder-images"
 
 export function CartSheet() {
   const { cart, language, currency, formatCurrency, getCartTotal, updateCartQuantity, removeFromCart } = useAppContext()
@@ -26,13 +24,13 @@ export function CartSheet() {
   const handleOrder = () => {
     const phoneNumber = "4446930456" // Placeholder phone number
     const intro = {
-      en: 'Hello MARISCOS CULICHI, I would like to place the following order:',
-      es: 'Hola MARISCOS CULICHI, me gustaría hacer el siguiente pedido:',
-      pt: 'Olá MARISCOS CULICHI, gostaria de fazer o seguinte pedido:',
-      fr: 'Bonjour MARISCOS CULICHI, je voudrais passer la commande suivante:',
-      zh: '你好 MARISCOS CULICHI，我想下以下订单：',
-      ru: 'Здравствуйте, MARISCOS CULICHI, я хотел бы сделать следующий заказ:',
-      ko: '안녕하세요 MARISCOS CULICHI, 다음 주문을 하고 싶습니다:',
+      en: 'Hello MARISCOS EL CULICHI, I would like to place the following order:',
+      es: 'Hola MARISCOS EL CULICHI, me gustaría hacer el siguiente pedido:',
+      pt: 'Olá MARISCOS EL CULICHI, gostaria de fazer o seguinte pedido:',
+      fr: 'Bonjour MARISCOS EL CULICHI, je voudrais passer la commande suivante:',
+      zh: '你好 MARISCOS EL CULICHI，我想下以下订单：',
+      ru: 'Здравствуйте, MARISCOS EL CULICHI, я хотел бы сделать следующий заказ:',
+      ko: '안녕하세요 MARISCOS EL CULICHI, 다음 주문을 하고 싶습니다:',
     }[language]
     
     const orderItems = cart.map(item => `${item.quantity}x ${item.name[language]}`).join("\n")
@@ -128,17 +126,8 @@ export function CartSheet() {
                 <ScrollArea className="flex-grow my-4 pr-6 -mr-6">
                   <div className="flex flex-col gap-4">
                     {cart.map((item) => {
-                      const placeholder = PlaceHolderImages.find(p => p.id === item.image)
                       return (
                         <div key={item.id} className="flex items-start gap-4">
-                          <Image
-                            src={placeholder?.imageUrl || ''}
-                            alt={item.name[language]}
-                            width={64}
-                            height={64}
-                            className="rounded-md object-cover aspect-square"
-                            data-ai-hint={placeholder?.imageHint}
-                          />
                           <div className="flex-grow">
                             <p className="font-semibold">{item.name[language]}</p>
                             <p className="text-sm text-muted-foreground">{formatCurrency(item.price * item.quantity, currency)}</p>
