@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Mesa Mundial',
-  description: 'Experience high-end Mexican cuisine, tailored for the 2026 World Cup visitor.',
+  title: 'MARISCOS CULICHI',
+  description: 'Los mejores mariscos estilo Culiacán.',
 };
 
 export default function RootLayout({

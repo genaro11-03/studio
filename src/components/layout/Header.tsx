@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Languages, Landmark } from "lucide-react";
+import { Languages, Landmark, Fish } from "lucide-react";
 
 export default function Header() {
   const { language, setLanguage, currency, setCurrency } = useAppContext();
@@ -18,8 +18,8 @@ export default function Header() {
       <div className="container flex h-16 items-center space-x-4 sm:justify-between sm:space-x-0">
         <div className="flex-1 flex items-center">
            <a href="/" className="flex items-center space-x-2">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-primary"><path d="M2 21.5a2.5 2.5 0 0 1 0-5.003V15c0-3.314 2.686-6 6-6h8c3.314 0 6 2.686 6 6v1.5a2.5 2.5 0 0 1 0 5.003V18c0 1.657-1.343 3-3 3H5c-1.657 0-3-1.343-3-3v-1.5Z"/><path d="M12 9c0-1.657 1.343-3 3-3s3 1.343 3 3"/><path d="M12 9V6.155a3 3 0 0 0-2.223-2.91l-1.333-.444a3 3 0 0 0-3.33 1.332L4 6"/></svg>
-            <span className="font-headline text-2xl font-bold">Mesa Mundial</span>
+            <Fish className="h-6 w-6 text-primary" />
+            <span className="font-headline text-2xl font-bold">MARISCOS CULICHI</span>
           </a>
         </div>
 
