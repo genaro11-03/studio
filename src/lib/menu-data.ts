@@ -1,6 +1,6 @@
 export type Allergen = 'gluten' | 'dairy' | 'nuts' | 'shellfish' | 'soy';
 
-export type Category = 'ceviches' | 'aguachiles' | 'cocteles' | 'molcajetes' | 'botana' | 'torres' | 'extras';
+export type Category = 'ceviches' | 'aguachiles' | 'cocteles' | 'molcajetes' | 'botana' | 'torres' | 'extras' | 'bebidas' | 'especialidades';
 
 export interface MenuItem {
   id: string;
@@ -208,7 +208,97 @@ const desc = {
         zh: '一层层的鱼酸橘汁腌鱼，虾，章鱼和扇贝。',
         ru: 'Слои севиче из рыбы, креветок, осьминога и гребешков.',
         ko: '생선 세비체, 새우, 문어, 가리비 층.'
-    }
+    },
+    tostada: {
+      es: 'Tostada crujiente con los ingredientes más frescos.',
+      en: 'Crispy tostada with the freshest ingredients.',
+      pt: 'Tostada crocante com os ingredientes mais frescos.',
+      fr: 'Tostada croustillante avec les ingrédients les plus frais.',
+      zh: '香脆的玉米饼配上最新鲜的食材。',
+      ru: 'Хрустящая тостада со свежайшими ингредиентами.',
+      ko: '가장 신선한 재료로 만든 바삭한 토스타다.'
+    },
+    tostadaCulichi: {
+      es: 'Preparada con camarón cocido, crudo, pulpo y callo.',
+      en: 'Prepared with cooked shrimp, raw shrimp, octopus and scallops.',
+      pt: 'Preparado com camarão cozido, cru, polvo e vieiras.',
+      fr: 'Préparé avec des crevettes cuites, des crevettes crues, du poulpe et des pétoncles.',
+      zh: '用熟虾、生虾、章鱼和扇贝制成。',
+      ru: 'Приготовлено из вареных креветок, сырых креветок, осьминога и гребешков.',
+      ko: '익힌 새우, 생 새우, 문어, 가리비로 준비합니다.'
+    },
+    vasoLoco: {
+        es: 'Camarón cocido, crudo, pulpo, callo, pepino, cebolla y salsas negras.',
+        en: 'Cooked shrimp, raw shrimp, octopus, scallops, cucumber, onion and black sauces.',
+        pt: 'Camarão cozido, cru, polvo, vieiras, pepino, cebola e molhos pretos.',
+        fr: 'Crevettes cuites, crues, poulpe, pétoncles, concombre, oignon et sauces noires.',
+        zh: '熟虾、生虾、章鱼、扇贝、黄瓜、洋葱和黑酱。',
+        ru: 'Вареные креветки, сырые креветки, осьминог, гребешки, огурец, лук и черные соусы.',
+        ko: '익힌 새우, 생 새우, 문어, 가리비, 오이, 양파, 검은 소스.'
+    },
+    charolaCulichi: {
+        es: 'Variedad de mariscos preparados para compartir.',
+        en: 'Variety of prepared seafood to share.',
+        pt: 'Variedade de mariscos preparados para compartilhar.',
+        fr: 'Variété de fruits de mer préparés à partager.',
+        zh: '各种准备好的海鲜可供分享。',
+        ru: 'Разнообразие готовых морепродуктов для совместного использования.',
+        ko: '함께 나눌 수 있는 다양한 준비된 해산물.'
+    },
+    pinaRellena: {
+        es: 'Piña fresca rellena con una deliciosa mezcla de mariscos.',
+        en: 'Fresh pineapple stuffed with a delicious seafood mix.',
+        pt: 'Abacaxi fresco recheado com uma deliciosa mistura de mariscos.',
+        fr: 'Ananas frais farci d\'un délicieux mélange de fruits de mer.',
+        zh: '新鲜菠萝塞满美味的海鲜混合物。',
+        ru: 'Свежий ананас, фаршированный восхитительной смесью морепродуктов.',
+        ko: '맛있는 해산물 믹스로 속을 채운 신선한 파인애플.'
+    },
+    cocoPreparado: {
+        es: 'Coco fresco preparado con mariscos y un toque de cítricos.',
+        en: 'Fresh coconut prepared with seafood and a touch of citrus.',
+        pt: 'Coco fresco preparado com mariscos e um toque de citrinos.',
+        fr: 'Noix de coco fraîche préparée avec des fruits de mer et une touche d\'agrumes.',
+        zh: '用海鲜和少许柑橘制成的新鲜椰子。',
+        ru: 'Свежий кокос, приготовленный с морепродуктами и ноткой цитрусовых.',
+        ko: '해산물과 감귤 향을 더한 신선한 코코넛.'
+    },
+    cerveza: {
+      es: 'Cerveza fría para acompañar tus mariscos.',
+      en: 'Cold beer to accompany your seafood.',
+      pt: 'Cerveja gelada para acompanhar seus frutos do mar.',
+      fr: 'Bière fraîche pour accompagner vos fruits de mer.',
+      zh: '冰镇啤酒搭配您的海鲜。',
+      ru: 'Холодное пиво к вашим морепродуктам.',
+      ko: '해산물과 함께 즐길 시원한 맥주.'
+    },
+    bebidas: {
+      es: 'Bebidas refrescantes para todos los gustos.',
+      en: 'Refreshing drinks for all tastes.',
+      pt: 'Bebidas refrescantes para todos os gostos.',
+      fr: 'Boissons rafraîchissantes pour tous les goûts.',
+      zh: '适合各种口味的清凉饮品。',
+      ru: 'Освежающие напитки на любой вкус.',
+      ko: '모든 취향에 맞는 상쾌한 음료.'
+    },
+    clamato: {
+      es: 'Bebida a base de jugo de tomate y almeja.',
+      en: 'Drink based on tomato and clam juice.',
+      pt: 'Bebida à base de suco de tomate e amêijoa.',
+      fr: 'Boisson à base de jus de tomate et de palourde.',
+      zh: '以番茄和蛤蜊汁为基础的饮料。',
+      ru: 'Напиток на основе томатного и моллюскового сока.',
+      ko: '토마토와 조개 주스를 베이스로 한 음료.'
+    },
+     michelada: {
+        es: 'Cerveza preparada con jugo de limón, sal y salsas.',
+        en: 'Beer prepared with lime juice, salt, and sauces.',
+        pt: 'Cerveja preparada com suco de limão, sal e molhos.',
+        fr: 'Bière préparée avec du jus de citron vert, du sel et des sauces.',
+        zh: '用酸橙汁、盐和酱汁调制的啤酒。',
+        ru: 'Пиво, приготовленное с соком лайма, солью и соусами.',
+        ko: '라임 주스, 소금, 소스로 만든 맥주.'
+    },
 }
 
 export const menuData: MenuItem[] = [
@@ -279,6 +369,40 @@ export const menuData: MenuItem[] = [
   { id: 'torre-mariscos-chica', name: { es: 'Torre de Mariscos (Chica)', en: 'Seafood Tower (Small)', pt: 'Torre de Frutos do Mar (Pequena)', fr: 'Tour de Fruits de Mer (Petit)', zh: '海鲜塔 (小)', ru: 'Башня из морепродуктов (маленькая)', ko: '해물 타워 (소)' }, description: desc.torreMariscos, price: 190, category: 'torres', image: '', allergens: ['shellfish'] },
   { id: 'torre-mariscos-mediana', name: { es: 'Torre de Mariscos (Mediana)', en: 'Seafood Tower (Medium)', pt: 'Torre de Frutos do Mar (Média)', fr: 'Tour de Fruits de Mer (Moyen)', zh: '海鲜塔 (中)', ru: 'Башня из морепродуктов (средняя)', ko: '해물 타워 (중)' }, description: desc.torreMariscos, price: 310, category: 'torres', image: '', allergens: ['shellfish'] },
   { id: 'torre-mariscos-grande', name: { es: 'Torre de Mariscos (Grande)', en: 'Seafood Tower (Large)', pt: 'Torre de Frutos do Mar (Grande)', fr: 'Tour de Fruits de Mer (Grand)', zh: '海鲜塔 (大)', ru: 'Башня из морепродуктов (большая)', ko: '해물 타워 (대)' }, description: desc.torreMariscos, price: 420, category: 'torres', image: '', allergens: ['shellfish'] },
+
+  // ESPECIALIDADES
+  { id: 'tostada-ceviche-pescado', name: { es: 'Tostada de Ceviche de Pescado', en: 'Fish Ceviche Tostada', pt: 'Tostada de Ceviche de Peixe', fr: 'Tostada de Ceviche de Poisson', zh: '鱼酸橘汁腌鱼玉米饼', ru: 'Тостада с севиче из рыбы', ko: '생선 세비체 토스타다' }, description: desc.tostada, price: 45, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-ceviche-camaron', name: { es: 'Tostada de Ceviche de Camarón', en: 'Shrimp Ceviche Tostada', pt: 'Tostada de Ceviche de Camarão', fr: 'Tostada de Ceviche de Crevettes', zh: '虾酸橘汁腌鱼玉米饼', ru: 'Тостада с севиче из креветок', ko: '새우 세비체 토스타다' }, description: desc.tostada, price: 55, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-pulpo', name: { es: 'Tostada de Pulpo', en: 'Octopus Tostada', pt: 'Tostada de Polvo', fr: 'Tostada de Poulpe', zh: '章鱼玉米饼', ru: 'Тостада с осьминогом', ko: '문어 토스타다' }, description: desc.tostada, price: 70, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-mixta', name: { es: 'Tostada Mixta', en: 'Mixed Tostada', pt: 'Tostada Mista', fr: 'Tostada Mixte', zh: '混合玉米饼', ru: 'Смешанная тостада', ko: '믹스 토스타다' }, description: desc.tostada, price: 65, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-aguachile', name: { es: 'Tostada de Aguachile', en: 'Aguachile Tostada', pt: 'Tostada de Aguachile', fr: 'Tostada d\'Aguachile', zh: '阿瓜奇莱玉米饼', ru: 'Тостада с агуачиле', ko: '아과칠레 토스타다' }, description: desc.tostada, price: 65, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-callo', name: { es: 'Tostada de Callo', en: 'Scallop Tostada', pt: 'Tostada de Vieiras', fr: 'Tostada de Pétoncles', zh: '扇贝玉米饼', ru: 'Тостада с гребешками', ko: '가리비 토스타다' }, description: desc.tostada, price: 90, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'tostada-culichi', name: { es: 'Tostada Culichi', en: 'Culichi Tostada', pt: 'Tostada Culichi', fr: 'Tostada Culichi', zh: '库利奇玉米饼', ru: 'Тостада Куличи', ko: '쿨리치 토스타다' }, description: desc.tostadaCulichi, price: 85, category: 'especialidades', image: '', allergens: ['shellfish', 'gluten'] },
+  { id: 'vaso-loco', name: { es: 'Vaso Loco', en: 'Crazy Cup', pt: 'Copo Maluco', fr: 'Verre Fou', zh: '疯狂杯', ru: 'Сумасшедший стакан', ko: '미친 컵' }, description: desc.vasoLoco, price: 150, category: 'especialidades', image: '', allergens: ['shellfish'] },
+  { id: 'charola-culichi', name: { es: 'Charola Culichi', en: 'Culichi Platter', pt: 'Bandeja Culichi', fr: 'Plateau Culichi', zh: '库利奇拼盘', ru: 'Блюдо Куличи', ko: '쿨리치 플래터' }, description: desc.charolaCulichi, price: 450, category: 'especialidades', image: '', allergens: ['shellfish'] },
+  { id: 'pina-rellena', name: { es: 'Piña Rellena de Mariscos', en: 'Pineapple Stuffed with Seafood', pt: 'Abacaxi Recheado com Frutos do Mar', fr: 'Ananas farci aux fruits de mer', zh: '海鲜菠萝', ru: 'Ананас, фаршированный морепродуктами', ko: '해산물로 속을 채운 파인애플' }, description: desc.pinaRellena, price: 280, category: 'especialidades', image: '', allergens: ['shellfish'] },
+  { id: 'coco-preparado', name: { es: 'Coco Preparado', en: 'Prepared Coconut', pt: 'Coco Preparado', fr: 'Noix de coco préparée', zh: '准备好的椰子', ru: 'Приготовленный кокос', ko: '준비된 코코넛' }, description: desc.cocoPreparado, price: 180, category: 'especialidades', image: '', allergens: ['shellfish'] },
+
+  // BEBIDAS
+  { id: 'cerveza-modelo-especial', name: { es: 'Modelo Especial', en: 'Modelo Especial', pt: 'Modelo Especial', fr: 'Modelo Especial', zh: '莫德洛埃斯佩西亚尔', ru: 'Modelo Especial', ko: '모델로 에스페셜' }, description: desc.cerveza, price: 35, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-negra-modelo', name: { es: 'Negra Modelo', en: 'Negra Modelo', pt: 'Negra Modelo', fr: 'Negra Modelo', zh: '内格拉莫德洛', ru: 'Negra Modelo', ko: '네그라 모델로' }, description: desc.cerveza, price: 35, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-modelo-ambar', name: { es: 'Modelo Ámbar', en: 'Modelo Amber', pt: 'Modelo Âmbar', fr: 'Modelo Ambre', zh: '莫德洛琥珀', ru: 'Modelo Amber', ko: '모델로 앰버' }, description: desc.cerveza, price: 35, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-corona', name: { es: 'Corona', en: 'Corona', pt: 'Corona', fr: 'Corona', zh: '科罗娜', ru: 'Корона', ko: '코로나' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-victoria', name: { es: 'Victoria', en: 'Victoria', pt: 'Victoria', fr: 'Victoria', zh: '维多利亚', ru: 'Виктория', ko: '빅토리아' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-corona-light', name: { es: 'Corona Light', en: 'Corona Light', pt: 'Corona Light', fr: 'Corona Light', zh: '科罗娜淡啤', ru: 'Корона Лайт', ko: '코로나 라이트' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-pacifico', name: { es: 'Pacífico', en: 'Pacífico', pt: 'Pacífico', fr: 'Pacífico', zh: '太平洋', ru: 'Пасифико', ko: '파시피코' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-pacifico-light', name: { es: 'Pacífico Light', en: 'Pacífico Light', pt: 'Pacífico Light', fr: 'Pacífico Light', zh: '太平洋淡啤', ru: 'Пасифико Лайт', ko: '파시피코 라이트' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-michelob-ultra', name: { es: 'Michelob Ultra', en: 'Michelob Ultra', pt: 'Michelob Ultra', fr: 'Michelob Ultra', zh: '米狮龙金牌', ru: 'Michelob Ultra', ko: '미켈롭 울트라' }, description: desc.cerveza, price: 35, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-bud-light', name: { es: 'Bud Light', en: 'Bud Light', pt: 'Bud Light', fr: 'Bud Light', zh: '百威淡啤', ru: 'Бад Лайт', ko: '버드 라이트' }, description: desc.cerveza, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-stella-artois', name: { es: 'Stella Artois', en: 'Stella Artois', pt: 'Stella Artois', fr: 'Stella Artois', zh: '时代', ru: 'Стелла Артуа', ko: '스텔라 아르투아' }, description: desc.cerveza, price: 45, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'cerveza-barrilito', name: { es: 'Barrilito', en: 'Barrilito', pt: 'Barrilito', fr: 'Barrilito', zh: '巴里利托', ru: 'Баррилито', ko: '바릴리토' }, description: desc.cerveza, price: 25, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'refresco', name: { es: 'Refresco', en: 'Soda', pt: 'Refrigerante', fr: 'Soda', zh: '汽水', ru: 'Газировка', ko: '소다' }, description: desc.bebidas, price: 25, category: 'bebidas', image: '', allergens: [] },
+  { id: 'agua-natural', name: { es: 'Agua Natural', en: 'Natural Water', pt: 'Água Natural', fr: 'Eau Naturelle', zh: '天然水', ru: 'Натуральная вода', ko: '생수' }, description: desc.bebidas, price: 20, category: 'bebidas', image: '', allergens: [] },
+  { id: 'agua-mineral', name: { es: 'Agua Mineral', en: 'Mineral Water', pt: 'Água Mineral', fr: 'Eau Minérale', zh: '矿泉水', ru: 'Минеральная вода', ko: '광천수' }, description: desc.bebidas, price: 25, category: 'bebidas', image: '', allergens: [] },
+  { id: 'clamato-preparado', name: { es: 'Clamato Preparado', en: 'Prepared Clamato', pt: 'Clamato Preparado', fr: 'Clamato Préparé', zh: '准备好的克拉马托', ru: 'Приготовленный кламато', ko: '준비된 클라마토' }, description: desc.clamato, price: 55, category: 'bebidas', image: '', allergens: [] },
+  { id: 'clamato-con-cerveza', name: { es: 'Clamato Preparado con Cerveza', en: 'Prepared Clamato with Beer', pt: 'Clamato Preparado com Cerveja', fr: 'Clamato Préparé avec de la Bière', zh: '准备好的克拉马托配啤酒', ru: 'Приготовленный кламато с пивом', ko: '맥주를 곁들인 준비된 클라마토' }, description: desc.clamato, price: 85, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'michelada', name: { es: 'Michelada', en: 'Michelada', pt: 'Michelada', fr: 'Michelada', zh: '米切拉达', ru: 'Мичелада', ko: '미첼라다' }, description: desc.michelada, price: 30, category: 'bebidas', image: '', allergens: ['gluten'] },
+  { id: 'copa-clamato', name: { es: 'Copa de Clamato', en: 'Glass of Clamato', pt: 'Copo de Clamato', fr: 'Verre de Clamato', zh: '一杯克拉马托', ru: 'Стакан кламато', ko: '클라마토 한 잔' }, description: desc.clamato, price: 25, category: 'bebidas', image: '', allergens: [] },
 
   // EXTRAS
   { id: 'orden-tostadas', name: { es: 'Orden de Tostadas', en: 'Order of Tostadas', pt: 'Ordem de Tostadas', fr: 'Commande de Tostadas', zh: '托斯塔达斯订单', ru: 'Заказ тостад', ko: '토스타다 주문' }, description: { es: 'Crujientes tostadas de maíz.', en: 'Crispy corn tostadas.', pt: 'Tostadas de milho crocantes.', fr: 'Tostadas de maïs croustillantes.', zh: '香脆的玉米托斯塔达斯。', ru: 'Хрустящие кукурузные тостады.', ko: '바삭한 옥수수 토스타다.' }, price: 30, category: 'extras', image: '', allergens: ['gluten'] },
