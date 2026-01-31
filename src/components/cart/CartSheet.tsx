@@ -24,13 +24,13 @@ export function CartSheet() {
   const handleOrder = () => {
     const phoneNumber = "523322229340" // Placeholder phone number
     const intro = {
-      en: 'Hello MARISCOS EL CULICHI, I would like to place the following order:',
-      es: 'Hola MARISCOS EL CULICHI, me gustaría hacer el siguiente pedido:',
-      pt: 'Olá MARISCOS EL CULICHI, gostaria de fazer o seguinte pedido:',
-      fr: 'Bonjour MARISCOS EL CULICHI, je voudrais passer la commande suivante:',
-      zh: '你好 MARISCOS EL CULICHI，我想下以下订单：',
-      ru: 'Здравствуйте, MARISCOS EL CULICHI, я хотел бы сделать следующий заказ:',
-      ko: '안녕하세요 MARISCOS EL CULICHI, 다음 주문을 하고 싶습니다:',
+      en: 'Hello MARISCOS CULICHI, I would like to place the following order:',
+      es: 'Hola MARISCOS CULICHI, me gustaría hacer el siguiente pedido:',
+      pt: 'Olá MARISCOS CULICHI, gostaria de fazer o seguinte pedido:',
+      fr: 'Bonjour MARISCOS CULICHI, je voudrais passer la commande suivante:',
+      zh: '你好 MARISCOS CULICHI，我想下以下订单：',
+      ru: 'Здравствуйте, MARISCOS CULICHI, я хотел бы сделать следующий заказ:',
+      ko: '안녕하세요 MARISCOS CULICHI, 다음 주문을 하고 싶습니다:',
     }[language]
     
     const orderItems = cart.map(item => `${item.quantity}x ${item.name[language]}`).join("\n")

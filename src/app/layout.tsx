@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'MARISCOS EL CULICHI',
+  title: 'MARISCOS CULICHI',
   description: 'Los mejores mariscos estilo Culiacán.',
 };
 
