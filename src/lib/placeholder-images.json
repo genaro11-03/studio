@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cover-image",
+      "description": "Mariscos El Culichi cover image",
+      "imageUrl": "https://images.unsplash.com/photo-1624938942691-67a3beafe0d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzZWFmb29kJTIwcmVzdGF1cmFudCUyMGxvZ298ZW58MHx8fHwxNzY5ODIwNTc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "seafood restaurant logo"
+    }
+  ]
 }

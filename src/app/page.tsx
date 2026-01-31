@@ -1,7 +1,9 @@
 "use client";
 import { useState } from 'react';
+import Image from 'next/image';
 import { AppContextProvider, useAppContext } from '@/contexts/AppContext';
 import { menuData, type Category } from '@/lib/menu-data';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/Header';
 import MenuFilters from '@/components/menu/MenuFilters';
 import MenuGrid from '@/components/menu/MenuGrid';
@@ -14,6 +16,8 @@ function RestaurantPage() {
   const filteredMenu = selectedCategory === 'all'
     ? menuData
     : menuData.filter(item => item.category === selectedCategory);
+  
+  const coverImage = PlaceHolderImages.find(img => img.id === 'cover-image');
 
   const pageText = {
     en: {
@@ -57,6 +61,19 @@ function RestaurantPage() {
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        {coverImage && (
+          <div className="flex justify-center mb-8 md:mb-12">
+            <Image
+              src={coverImage.imageUrl}
+              alt={coverImage.description}
+              width={600}
+              height={600}
+              className="rounded-lg shadow-2xl w-full max-w-md h-auto"
+              data-ai-hint={coverImage.imageHint}
+              priority
+            />
+          </div>
+        )}
         <div className="text-center mb-8 md:mb-12">
           <h1 className="font-headline text-4xl md:text-6xl text-primary mb-2">
             {pageText[language].title}
