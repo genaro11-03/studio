@@ -22,32 +22,16 @@ export function CartSheet() {
   const cartTotal = getCartTotal()
 
   const handleOrder = () => {
-    const phoneNumber = "523322229340" // Placeholder phone number
-    const intro = {
-      en: 'Hello MARISCOS CULICHI, I would like to place the following order:',
-      es: 'Hola MARISCOS CULICHI, me gustaría hacer el siguiente pedido:',
-      pt: 'Olá MARISCOS CULICHI, gostaria de fazer o seguinte pedido:',
-      fr: 'Bonjour MARISCOS CULICHI, je voudrais passer la commande suivante:',
-      zh: '你好 MARISCOS CULICHI，我想下以下订单：',
-      ru: 'Здравствуйте, MARISCOS CULICHI, я хотел бы сделать следующий заказ:',
-      ko: '안녕하세요 MARISCOS CULICHI, 다음 주문을 하고 싶습니다:',
-    }[language]
+    const phoneNumber = "523322229340"
+    const intro = 'Hola MARISCOS CULICHI, me gustaría hacer el siguiente pedido:';
     
-    const orderItems = cart.map(item => `${item.quantity}x ${item.name[language]}`).join("\n")
+    const orderItems = cart.map(item => `${item.quantity}x ${item.name['es']}`).join("\n");
     
-    const totalText = {
-        en: "Total",
-        es: "Total",
-        pt: "Total",
-        fr: "Total",
-        zh: "总计",
-        ru: "Итого",
-        ko: "합계"
-    }[language]
-    const message = `${intro}\n\n${orderItems}\n\n${totalText}: ${formatCurrency(cartTotal, currency)}`
+    const totalText = "Total";
+    const message = `${intro}\n\n${orderItems}\n\n${totalText}: ${formatCurrency(cartTotal, currency)}`;
 
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer")
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
   const text = {
