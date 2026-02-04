@@ -6,10 +6,13 @@ import Header from '@/components/layout/Header';
 import MenuFilters from '@/components/menu/MenuFilters';
 import MenuGrid from '@/components/menu/MenuGrid';
 import { CartSheet } from '@/components/cart/CartSheet';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 function RestaurantPage() {
   const { language } = useAppContext();
   const [selectedCategory, setSelectedCategory] = useState<Category | 'all'>('all');
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-seafood');
 
   const filteredMenu = selectedCategory === 'all'
     ? menuData
@@ -56,14 +59,31 @@ function RestaurantPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Header />
+
+      {heroImage && (
+        <div className="relative w-full h-64 md:h-80">
+          <Image
+            src={heroImage.imageUrl}
+            alt={heroImage.description}
+            fill
+            className="object-cover"
+            data-ai-hint={heroImage.imageHint}
+            priority
+          />
+          <div className="absolute inset-0 bg-black/40" />
+        </div>
+      )}
+
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="font-headline text-4xl md:text-6xl text-primary mb-2">
-            {pageText[language].title}
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            {pageText[language].subtitle}
-          </p>
+        <div className={`text-center mb-8 md:mb-12 ${heroImage ? 'mt-[-6rem] md:mt-[-8rem] relative z-10' : ''}`}>
+          <div className={`${heroImage ? 'bg-background/80 backdrop-blur-sm rounded-lg p-4 md:p-6 inline-block' : ''}`}>
+            <h1 className="font-headline text-4xl md:text-6xl text-primary mb-2">
+              {pageText[language].title}
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+              {pageText[language].subtitle}
+            </p>
+          </div>
         </div>
         <MenuFilters selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
         <MenuGrid menuItems={filteredMenu} />
