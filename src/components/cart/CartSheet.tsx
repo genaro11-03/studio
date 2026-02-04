@@ -23,7 +23,7 @@ export function CartSheet() {
 
   const handleOrder = () => {
     const phoneNumber = "523322229340"
-    const intro = 'Hola MARISCOS CULICHI, me gustaría hacer el siguiente pedido:';
+    const intro = 'Hola MARISCOS EL CULICHI, me gustaría hacer el siguiente pedido:';
     
     const orderItems = cart.map(item => `${item.quantity}x ${item.name['es']}`).join("\n");
     

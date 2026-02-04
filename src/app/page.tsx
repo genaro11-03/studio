@@ -22,37 +22,37 @@ function RestaurantPage() {
     en: {
       title: "MENU",
       subtitle: "The best Culiacán-style seafood.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     es: {
       title: "MENÚ",
       subtitle: "Los mejores mariscos estilo Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     pt: {
       title: "CARDÁPIO",
       subtitle: "Os melhores frutos do mar ao estilo Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     fr: {
       title: "MENU",
       subtitle: "Les meilleurs fruits de mer style Culiacán.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     zh: {
       title: "菜单",
       subtitle: "最棒的库利亚坎风味海鲜。",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     ru: {
       title: "МЕНЮ",
       subtitle: "Лучшие морепродукты в стиле Кулиакан.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     },
     ko: {
       title: "메뉴",
       subtitle: "최고의 쿨리아칸 스타일 해산물.",
-      footer: `MARISCOS CULICHI © ${new Date().getFullYear()}`
+      footer: `MARISCOS EL CULICHI © ${new Date().getFullYear()}`
     }
   }
 
